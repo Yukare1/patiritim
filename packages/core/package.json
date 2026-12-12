@@ -1,0 +1,35 @@
+{
+  "name": "@pawpulse/core",
+  "version": "1.0.0",
+  "description": "Deterministic zero-API-cost Dog & Cat Companion Engine: live vitality stats, walk/play goals & quests, RERxMER nutrition & hydration, vaccine & preventative date tracking, potty/litter & nap engines, 75+ breeds, and EN/TR i18n for PawPulse / PatiRitim",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/esm/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build:markers": "node -e \"const fs=require('fs'); fs.writeFileSync('dist/esm/package.json', JSON.stringify({type:'module'},null,2)); fs.writeFileSync('dist/cjs/package.json', JSON.stringify({type:'commonjs'},null,2));\"",
+    "build": "npm run clean && npm run build:esm && npm run build:cjs && npm run build:markers",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --oatmeal: #faf6f0;
+    --parchment: #f2ebe0;
+    --paper: #fffdf9;
+    --pine: #1e3a2f;
+    --pine-deep: #142820;
+    --terracotta: #e05a3f;
+    --amber: #f2a93b;
+    --sage: #dce7df;
+    --ink: #1b1f1d;
+    --ink-muted: #525b55;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    background-color: var(--oatmeal);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .editorial-card {
+    @apply bg-paper rounded-3xl border border-pine/10 shadow-card;
+  }
+
+  .editorial-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-pine px-6 py-3.5 text-sm font-semibold text-oatmeal shadow-tactile transition-all duration-200 hover:bg-pine-deep hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-pine/40 focus:ring-offset-2 focus:ring-offset-oatmeal;
+  }
+
+  .btn-terracotta {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-6 py-3.5 text-sm font-semibold text-white shadow-tactile transition-all duration-200 hover:bg-terracotta-deep hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:ring-offset-2 focus:ring-offset-oatmeal;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-pine/20 bg-paper px-5 py-3 text-sm font-semibold text-pine transition-all duration-200 hover:border-pine/40 hover:bg-parchment/70 focus:outline-none focus:ring-2 focus:ring-pine/30;
+  }
+
+  .input-editorial {
+    @apply w-full rounded-2xl border border-pine/15 bg-paper px-4 py-2.5 text-sm text-ink placeholder:text-ink-subtle/70 transition focus:border-pine focus:outline-none focus:ring-2 focus:ring-pine/15;
+  }
+}
+
+/* Tactile warm range input */
+input[type='range'].editorial-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: #dce7df;
+  outline: none;
+}
+
+input[type='range'].editorial-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #1e3a2f;
+  border: 3px solid #faf6f0;
+  box-shadow: 0 2px 6px rgba(20, 40, 32, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type='range'].editorial-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #e05a3f;
+}
+
+input[type='range'].editorial-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #1e3a2f;
+  border: 3px solid #faf6f0;
+  box-shadow: 0 2px 6px rgba(20, 40, 32, 0.28);
+  cursor: pointer;
+}
+
+/* Subtle editorial paper dot background */
+.bg-editorial-dots {
+  background-image: radial-gradient(rgba(30, 58, 47, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Tabular numbers for ticking countdowns */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+ * PRINT STYLESHEET — Clean 1-Click PDF / Print for:
+ * 1) A5 Breeder & Shelter Puppy Welcome Card (.print-card-only)
+ * 2) 24-Hour Puppy Schedule Sheet (.print-schedule-only)
+ * ============================================================================ */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* A5 Partner Card print isolation */
+  body.printing-partner-card * {
+    visibility: hidden !important;
+  }
+
+  body.printing-partner-card #a5-welcome-card-print-root,
+  body.printing-partner-card #a5-welcome-card-print-root * {
+    visibility: visible !important;
+  }
+
+  body.printing-partner-card #a5-welcome-card-print-root {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: 0 auto !important;
+    width: 148mm !important;
+    min-height: 210mm !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* 24-Hour Schedule print isolation */
+  body.printing-schedule * {
+    visibility: hidden !important;
+  }
+
+  body.printing-schedule #schedule-print-root,
+  body.printing-schedule #schedule-print-root * {
+    visibility: visible !important;
+  }
+
+  body.printing-schedule #schedule-print-root {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 8mm !important;
+    background: #ffffff !important;
+  }
+}
+
+@page {
+  size: auto;
+  margin: 8mm;
+}

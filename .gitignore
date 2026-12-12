@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.expo/
+web-build/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.pfx
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+
+# Internal launch plans and budgets
+/launch-kit/
+
+# Logs & OS
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+
+# IDE & Xcode
+.vscode/
+.idea/
+*.xcuserstate
+xcuserdata/
+DerivedData/
+
+# Coverage & testing
+coverage/
